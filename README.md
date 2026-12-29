@@ -1,132 +1,205 @@
-<div align="center">
-<img width="84" height="84" alt="biscotti icon" src="https://github.com/user-attachments/assets/0739cc89-7ddf-4bc7-8c26-4b8cef881c5b" />
+<h1 align="center">Meeting Scribe</h1>
 
-### Biscotti: Private Meeting Transcripts for MacOS
+<p align="center">
+  <img src="https://img.shields.io/github/stars/Roijuyy/meeting-scribe?style=social" alt="GitHub stars" />
+  <img src="https://img.shields.io/github/last-commit/Roijuyy/meeting-scribe" alt="Last commit" />
+  <img src="https://img.shields.io/github/issues/Roijuyy/meeting-scribe" alt="Open issues" />
+  <img src="https://img.shields.io/github/languages/top/Roijuyy/meeting-scribe" alt="Top language" />
+</p>
 
-<a href="https://github.com/scosman/Biscotti/releases/latest/download/Biscotti.dmg">
-  <img width="165" height="38" alt="Download for macOS" src="https://github.com/user-attachments/assets/a0ff77ed-d9cd-49df-9ba5-b866098d8d67" />
-</a>
-</div>
+<p align="center">A free, private meeting transcription app for macOS that runs entirely on your Mac.</p>
 
 ---
 
-**Biscotti** is a private and free meeting recorder for macOS. It records your meetings and turns them into accurate, speaker‑labeled transcripts and summaries. No cloud. No bot joining your call. No subscription.
+## Table of Contents
 
-<div align="center">
-🔒 <strong>Private</strong> runs locally on your Mac  •  🆓 <strong>Free</strong> no account, no subscription
-</div>
-&nbsp;
-<video src="https://github.com/user-attachments/assets/959fa32c-fb33-4ee1-ac75-23682130bca5" width="400" controls></video>
+- [Introduction](#introduction)
+- [What it does](#what-it-does)
+- [Features](#features)
+- [Quick start / Installation](#quick-start--installation)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Project structure](#project-structure)
+- [Development](#development)
+- [Contributing](#contributing)
+- [License](#license)
+- [Provenance and credits](#provenance-and-credits)
+
+## Introduction
+
+Meeting Scribe is a macOS meeting recorder that turns recorded meetings into speaker-labeled transcripts and summaries. It is a mirror of [scosman/Biscotti](https://github.com/scosman/Biscotti), which describes itself as a private and free meeting recorder. Recording, transcription, and AI processing all happen on your Mac: no cloud service, no bot joining your call, and no subscription.
+
+The app is written in Swift and organized as a SwiftUI application backed by local Swift packages for audio capture and shared app logic.
+
+## What it does
+
+1. **Record.** The app captures your microphone and your Mac's system audio from meeting apps, or you can import an existing audio or video file.
+2. **Transcribe.** On-device speech recognition produces a transcript split by speaker.
+3. **Understand.** A local language model writes a summary, pulls out action items, and works out who is speaking.
+
+Audio and transcripts stay on your Mac.
 
 ## Features
 
-- 🔒 **Private by design** — recording, transcription, and AI all run on your Mac. Your data stays local.
-- 🆓 **Totally free** — no account, no subscription, no upsell.
-- 🧠 **Powerful AI summaries** - automatic summaries, action items, meeting titles, and real speaker names.
-- 🎯 **State-of-the-art transcription** — low error rates and fast speeds with Cohere Transcribe, Parakeet, Whisper and Apple AI.
-- 🤖 **No bots, any app** — records Zoom, Teams, Meet, FaceTime, or Slack huddles — even an in‑person conversation — without joining your call.
-- 🗣️ **Speaker identification** — accurate transcripts, automatically split by speaker and tagged with speaker name. 
-- 📅 **Calendar‑aware** — sees your upcoming meetings, offers to start recording.
-- 🧩 **MCP** - chat with your meeting notes in apps like Claude Desktop or LM Studio.
-- ⏹️ **Auto‑stop** — detects when your call ends and stops recording.
-- 📖 **Custom vocabulary** — transcribe uncommon words you use, like names or jargon (Whisper and Parakeet).
-- ⚡ **Fast, small, native** — launches instantly, native design, built by an ex‑Apple engineer.
-- 🎤 **Voice isolation** — captures your mic and everyone else as separate, clean channels. No echo.
-- 📝 **Markdown notes** — jot notes in markdown, linked to the moment they happened.
-- 📤 **Send to your notes app** — one click sends a meeting summary to clipboard, Obsidian, Bear, or Apple Notes.
+- **Private by design.** Recording, transcription, and AI run on your Mac, and your data stays local.
+- **Free.** No account, no subscription.
+- **Local AI summaries.** Summaries, action items, meeting titles, and speaker names are generated locally.
+- **Multiple transcription engines.** Cohere Transcribe, NVIDIA Parakeet, Whisper, and Apple Speech are supported.
+- **Works with any app.** Meetings in Zoom, Teams, Meet, FaceTime, Slack huddles, or in-person conversations can be recorded without joining the call.
+- **Speaker identification.** Transcripts are split by speaker and tagged with speaker names.
+- **Calendar awareness.** Upcoming meetings from connected calendars can trigger start prompts and enrich summaries.
+- **MCP integration.** Meeting notes can be queried from MCP-capable apps such as Claude Desktop or LM Studio.
+- **Auto-stop.** The app detects when a call ends and stops recording.
+- **Custom vocabulary.** Uncommon names and jargon can be added for engines that support it (Whisper and Parakeet).
+- **Separate audio channels.** Microphone and other participants are captured as separate tracks.
+- **Markdown notes.** Notes are written in Markdown and linked to the point in the meeting where they were taken.
+- **Send to notes apps.** A summary can be sent to the clipboard, Obsidian, Bear, or Apple Notes.
+- **Import and export.** Audio files can be imported, and meetings can be exported to CSV.
 
-## Biscotti vs. other notetaking apps
+### Transcription engines
 
-| | Biscotti | Other notetaking apps |
-|---|:---:|:---:|
-| Audio never leaves your Mac | ✅ | ❌ |
-| Meeting notes stay private and local | ✅ | ❌ |
-| No bot joins your meeting | ✅ | ❌ |
-| Works with any app — even in person | ✅ | ❌ |
-| Keeps full audio, not just summaries | ✅ | ❌ |
-| Native Mac app, not Electron/web | ✅ | ❌ |
-| Free, no subscription, no account | ✅ | ❌ |
-| Never have to pay to read old meetings | ✅ | ❌ |
-| Where your data lives | **Your Mac** | **Their Cloud** |
+| Engine | Notes |
+|---|---|
+| Cohere Transcribe 2.0 Nano | Highest accuracy according to upstream testing; runs via FluidAudio |
+| NVIDIA Parakeet TDT | Faster than Whisper; supports custom vocabulary; runs via FluidAudio |
+| Apple Speech | Built into macOS 26 and later; fastest but least accurate |
+| Whisper V3 Turbo | Widest language coverage; supports custom vocabulary; runs via WhisperKit |
 
-## How it works
+Speaker identification uses Pyannote through SpeakerKit. Summaries use Google Gemma 4 models through llama.cpp.
 
-1. **Record** — Biscotti captures your mic and your Mac's system audio from any meeting app (or import an existing recording).
-2. **Transcribe** — on‑device speech recognition produces a speaker‑labeled transcript, powered by Apple Silicon.
-3. **Understand** — local AI writes a summary, pulls out action items, and figures out who's who.
+## Quick start / Installation
 
-Every step happens on your Mac. Your audio and transcripts never leave your Mac.
-
-## Requirements
+### Requirements
 
 - A Mac with Apple Silicon (M1 or later)
 - macOS 15 (Sequoia) or later
-- 16GB of RAM recommended
+- 16 GB of RAM recommended
 
-## Install
+### Option 1: Direct download
 
-### Direct Download
+1. Download `Biscotti.dmg` from the latest release of the upstream project.
+2. Open the disk image and copy **Biscotti.app** to your Applications folder.
+3. Open Biscotti and follow the setup flow to grant microphone, system audio, and calendar permissions.
 
-1. Download [`Biscotti.dmg`](https://github.com/scosman/Biscotti/releases/latest/download/Biscotti.dmg).
-2. Open the dmg, then copy **Biscotti.app** to your Applications folder.
-3. Open Biscotti and follow the quick setup to grant permissions for microphone, system‑audio, and calendar access.
+### Option 2: Homebrew
 
-### Homebrew
+```bash
+brew install biscotti
+```
 
-If you use Homebrew, installation is easy:
+Then open Biscotti and follow the same setup steps as above.
 
-1. Run `brew install biscotti`
-2. Now, open Biscotti and follow the above instructions as you normally would.
+## Usage
 
-## FAQ
+Once installed, typical use looks like this:
 
-**Is it really private?**
-Yes. Recording, transcription, and AI all run locally on your Mac. There's no account, and your audio and transcripts are never uploaded. It works completely offline (after downloading models).
+- **Record a meeting:** start recording from the app, or accept a prompt when a meeting app becomes active.
+- **Import a recording:** drag an audio or video file into the window, or choose **File → Import Audio File…**.
+- **Send notes elsewhere:** use the send action on a meeting to copy the summary or push it to a supported notes app.
+- **Connect an AI client:** point an MCP-capable app at the local MCP server to query your meeting notes. Setup notes are in [`App/ConnectingMCP.md`](App/ConnectingMCP.md).
 
-**Does it join my meeting as a bot?**
-No. Biscotti records your Mac's audio directly, so nothing appears in the call and other participants aren't notified.
+Import and export behavior is described in [`App/ImportingExporting.md`](App/ImportingExporting.md), and URL scheme behavior is described in [`App/deeplinks.md`](App/deeplinks.md).
 
-**What apps does it work with?**
-Anything that plays or records audio — Zoom, Microsoft Teams, Google Meet, FaceTime, Slack, Webex — plus in‑person conversations through your microphone.
+## Configuration
 
-**Does it cost anything?**
-No. Biscotti is free, with no subscription and no account.
+Settings are changed inside the app:
 
-**Where is my data stored?**
-Locally, on your Mac.
+- **Transcription engine:** the app recommends one based on your Mac, and you can change it in Settings.
+- **Ignored apps:** apps can be added to an ignore list in Settings so they do not trigger meeting prompts.
+- **Calendars:** calendars synced to the macOS Calendar app can be used for meeting start notifications and speaker matching.
 
-**Which AI does it use?**
-All AI runs locally on your Mac.
- - Transcription: choose from four engines. Biscotti recommends one based on your Mac, and you can change it anytime in Settings.
-   - Cohere Transcribe 2.0 Nano via [FluidAudio](https://github.com/FluidInference/FluidAudio): our most accurate, with 46% fewer word errors than Whisper in our tests.
-   - NVIDIA Parakeet TDT Ultra via [FluidAudio](https://github.com/FluidInference/FluidAudio): up to 16× faster than Whisper with 25% fewer errors. Supports custom vocabulary.
-   - Apple Speech: built into macOS 26+. Fast but least accurate.
-   - Whisper V3 Turbo via [WhisperKit](https://github.com/argmaxinc/argmax-oss-swift): the widest language support (99 languages). Supports custom vocabulary.
- - Speaker identification by Pyannote, run by [SpeakerKit](https://github.com/argmaxinc/argmax-oss-swift)
- - Language models by Google Gemma 4 (12B, E4B or E2B), run on [llama.cpp](https://github.com/ggml-org/llama.cpp)
+No configuration files are required for normal use.
 
-**How does it know when to suggest starting/stopping recording?**
-Biscotti monitors active audio apps, without listening to their audio streams. Nothing is recorded unless you click record. You can add apps to Ignored Apps in Settings to stop them triggering meeting notifications.
+## Project structure
 
-**Can I transcribe a recording I already have?**
-Yes. Drag an audio or video file into Biscotti (or use File → Import Audio File…), and it's transcribed and summarized like any other meeting.
+```text
+.
+├── App/                     # macOS app target (entitlements, resources, sources)
+├── ManualTestApp/           # Companion app for manual test scenarios
+├── Packages/
+│   ├── AudioCapture/        # Swift package: microphone and system audio capture
+│   └── BiscottiKit/         # Swift package: data store, intelligence, UI modules
+├── .github/workflows/       # CI and release checks
+├── .githooks/               # Git hooks (pre-commit)
+├── Brewfile                 # Homebrew dependencies
+├── Makefile                 # Build and project helper targets
+├── CLAUDE.md                # Notes for AI coding assistants
+└── LICENSE.md               # License text
+```
 
-**Can I get my notes into other apps?**
-Yes. One click sends a meeting's summary and notes to clipboard, Obsidian, Bear, or Apple Notes. You can also export meetings to CSV, or connect AI apps via MCP.
+<details>
+<summary>Selected modules in <code>Packages/BiscottiKit/Sources</code></summary>
 
-**Can I connect my calendars?**
-Yes. Biscotti can sync any calendars you connect to the Apple Calendar app on your Mac. Event data enables meeting start notifications, speaker identity matching, and enhances meeting summaries.
+- `AppCore`: application state, scheduling, and post-processing queue
+- `AudioImport`: converting and classifying imported files
+- `Calendar`: calendar access and event matching
+- `DataStore`: persistent models, migrations, search index, and voiceprints
+- `DesignSystem`: shared SwiftUI components, fonts, and icons
+- `Intelligence`: model management, prompts, and meeting analysis
+- `MCPServer`: local MCP server and meeting tools
+- `MeetingDetection`: detection of active meeting audio apps
+- `Notifications`, `OnboardingUI`, `MeetingListUI`, `MeetingDetailUI`, `MenuBarUI`, and related UI modules
 
-**How does speaker idenitification work?**
-Four steps: 1) an AI model transcribes what you say, 2) a second AI model separates speakers by voice + generates voiceprint vectors, 3) we search for voiceprints closely matching these voiceprints in your past meetings which have speaker labels, and 4) a third model figures out who's who balancing evidence (voiceprints, user said "Hi, I'm Steve", etc). Enhanced by calendar metadata when available.
+</details>
 
-**Which languages does it support?**
-It depends on the speech model: [Whisper](https://huggingface.co/openai/whisper-large-v3-turbo) supports 99 languages, Parakeet 25, and Cohere 14, all with automatic language detection. Apple Speech supports the major languages available in macOS 26. If you speak a less common language, choose Whisper. The [summary model](https://huggingface.co/google/gemma-4-12B-it) supports 35+ languages.
+## Development
 
-## Built with
+The repository contains two local Swift packages with test targets. From a clone, you can run their tests with SwiftPM:
 
-On‑device speech recognition and speaker identification powered by [WhisperKit and SpeakerKit](https://github.com/argmaxinc/argmax-oss-swift) from Argmax, and [FluidAudio](https://github.com/FluidInference/FluidAudio) from Fluid Inference. Local language models run on [llama.cpp](https://github.com/ggml-org/llama.cpp).
+```bash
+cd Packages/AudioCapture
+swift test
+```
+
+```bash
+cd Packages/BiscottiKit
+swift test
+```
+
+Other development setup is driven by the repository's `Makefile`, `Brewfile`, and the `project.yml` files in `App/` and `ManualTestApp/`. Check those files for the current build targets and dependencies. The `.githooks/pre-commit` hook and the workflows in `.github/workflows/` show the checks the project runs.
+
+To use the repository's Git hooks, point Git at the bundled hooks directory:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+## Contributing
+
+Contributions are welcome. A typical workflow:
+
+```bash
+git clone https://github.com/Roijuyy/meeting-scribe.git
+cd meeting-scribe
+git checkout -b my-change
+# make your changes, then run the package tests
+(cd Packages/AudioCapture && swift test)
+(cd Packages/BiscottiKit && swift test)
+git commit -am "Describe your change"
+git push -u origin my-change
+```
+
+Then open a pull request against this repository. Keep changes focused, and include or update tests where behavior changes.
 
 ## License
 
-[PolyForm Perimeter License 1.0.1](/LICENSE.md)
+This project is licensed under the **PolyForm Perimeter License 1.0.1**. See [LICENSE.md](LICENSE.md) for the full text.
+
+## Provenance and credits
+
+This repository mirrors [scosman/Biscotti](https://github.com/scosman/Biscotti), a private meeting transcription app for macOS by Steve Coseman. The application design, features, and code originate from that project and remain under its license terms.
+
+The commit history in this repository has been re-authored to this repository's owner, so it does not reflect the original upstream authors' commits. Refer to the upstream project for its complete history and authorship.
+
+Upstream also credits these projects:
+
+- [WhisperKit and SpeakerKit](https://github.com/argmaxinc/argmax-oss-swift) from Argmax
+- [FluidAudio](https://github.com/FluidInference/FluidAudio) from Fluid Inference
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) for local language models
+
+<details>
+<summary>Third-party licenses</summary>
+
+The app bundles licence texts for its dependencies under `Packages/BiscottiKit/Sources/LicenceData/Resources/`, including llama.cpp, swift-nio, swift-log, swift-collections, and the MCP Swift SDK. Review those files for the full set of third-party notices.
+
+</details>
